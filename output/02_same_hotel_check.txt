@@ -1,0 +1,22 @@
+t=1 tau=0.6 m=1.0: lam_U=0.2500 lam_bar=0.6667 p_U=0.7500
+lam=0.000 pi0=0.8000 | MD p2=0.6000(cf 0.6000) pi=0.8000 gain=+0.00000 br=1.000 OK  skipped=0 | U n/a
+lam=0.050 pi0=0.8000 | MD p2=0.6300(cf 0.6300) pi=0.8057 gain=+0.00000 br=1.000 OK  skipped=0 | U n/a
+lam=0.100 pi0=0.8000 | MD p2=0.6600(cf 0.6600) pi=0.8130 gain=+0.00000 br=1.000 OK  skipped=0 | U n/a
+lam=0.150 pi0=0.8000 | MD p2=0.6900(cf 0.6900) pi=0.8217 gain=+0.00000 br=1.000 OK  skipped=0 | U n/a
+lam=0.200 pi0=0.8000 | MD p2=0.7200(cf 0.7200) pi=0.8320 gain=+0.00000 br=1.000 OK  skipped=0 | U n/a
+lam=0.250 pi0=0.8000 | MD p2=0.7500(cf 0.7500) pi=0.8437 gain=+0.00000 br=1.000 OK  skipped=0 | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00586 br=0.875 FAIL skipped=0
+lam=0.300 pi0=0.8000 | MD p2=0.7800(cf 0.7800) pi=0.8570 gain=+0.00000 br=1.000 OK  skipped=0 | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00408 br=0.875 FAIL skipped=0
+lam=0.350 pi0=0.8000 | MD p2=0.8100(cf 0.8100) pi=0.8717 gain=+0.00000 br=1.000 OK  skipped=0 | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00213 br=0.875 FAIL skipped=0
+lam=0.400 pi0=0.8000 | MD p2=0.8400(cf 0.8400) pi=0.8880 gain=+0.00000 br=1.000 OK  skipped=0 | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00001 br=0.875 FAIL skipped=0
+lam=0.450 pi0=0.8000 | MD p2=0.8700(cf 0.8700) pi=0.9057 gain=+0.00000 br=1.000 OK  skipped=0 | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00000 br=0.750 OK  skipped=0
+lam=0.500 pi0=0.8000 | MD p2=0.9000(cf 0.9000) pi=0.9250 gain=+0.00000 br=1.000 OK  skipped=0 | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00000 br=0.750 OK  skipped=63
+lam=0.550 pi0=0.8000 | MD p2=0.9300(cf 0.9300) pi=0.9457 gain=+0.00000 br=1.000 OK  skipped=0 | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00000 br=0.750 OK  skipped=122
+lam=0.600 pi0=0.8000 | MD p2=0.9600(cf 0.9600) pi=0.9680 gain=+0.00000 br=1.000 OK  skipped=0 | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00000 br=0.750 OK  skipped=170
+lam=0.650 pi0=0.8000 | MD p2=0.9900(cf 0.9900) pi=0.9917 gain=+0.00000 br=1.000 OK  skipped=0 | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00000 br=0.750 OK  skipped=211
+lam=0.700 pi0=0.8000 | MD n/a                                                     | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00000 br=0.750 OK  skipped=246
+lam=0.750 pi0=0.8000 | MD n/a                                                     | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00000 br=0.750 OK  skipped=275
+lam=0.800 pi0=0.8000 | MD n/a                                                     | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00000 br=0.750 OK  skipped=301
+lam=0.850 pi0=0.8000 | MD n/a                                                     | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00000 br=0.750 OK  skipped=323
+lam=0.900 pi0=0.8000 | MD n/a                                                     | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00000 br=0.750 OK  skipped=341
+lam=0.950 pi0=0.8000 | MD n/a                                                     | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00000 br=0.750 OK  skipped=351
+lam=1.000 pi0=0.8000 | MD n/a                                                     | U p=0.7500 p2=0.7500 pi=0.7500 gain=+0.00000 br=0.750 OK  skipped=361

@@ -1,0 +1,44 @@
+A. illustration: t = 1, tau = 0.6, m = 1, theta = 0.5, lambda = 0.2
+  tau_H = 1.534: p1* = 1.0340, p2* = 0.7200, user +0.1230, non-user -0.0340, late -0.0600, hotel +0.0313 = 3.03% of benchmark profit 1.0335
+  tau_H = 2.000: p1* = 1.0340, p2* = 0.7200, user +0.1230, non-user -0.0340, late -0.0600, hotel +0.0313 = 2.72% of benchmark profit 1.1500
+  (the first tau_H is the lower bound of Assumption 2; profit levels, not the changes, depend on tau_H)
+  the user's gain is zero at lambda = 0.4882
+
+B. reported magnitudes: rebooked share of all reservations 0.94 %, relative markdown 17.1 %  (t = 1)
+  theta = 1, m = 1.0: lambda = 0.0190, tau/t = 0.8136, softer late pricing 0.00772, rebates 0.00162, ratio 4.76 (= tau/(t - p2*) = 4.76), profit +0.00610 = 0.67%
+  theta = 1, m = 0.5: lambda = 0.0142, tau/t = 0.8061, softer late pricing 0.00574, rebates 0.00122, ratio 4.71 (= tau/(t - p2*) = 4.71), profit +0.00452 = 0.64%
+  theta = 1, m = 2.0: lambda = 0.0285, tau/t = 0.8174, softer late pricing 0.01163, rebates 0.00243, ratio 4.78 (= tau/(t - p2*) = 4.78), profit +0.00920 = 0.70%
+  ratio without the adoption term: (1 - md)/md = 4.85
+  theta = 0.5, m = 1: lambda = 0.0380, tau/t = 0.8023, tau_H = 1.504 (lower bound of Assumption 2): profit +0.00823 = 0.76%
+  theta = 0.5, m = 1: lambda = 0.0380, tau/t = 0.8023, tau_H = 2.000 (2t): profit +0.00823 = 0.69%
+  profit change / measured leakage, m = 1 (theta = 1 is the case in the text):
+    theta = 1.00: lambda = 0.0190, tau/t = 0.8136, leakage 0.00162, profit change +0.00610, ratio 3.76
+    theta = 0.75: lambda = 0.0253, tau/t = 0.8103, leakage 0.00163, profit change +0.00717, ratio 4.41
+    theta = 0.50: lambda = 0.0380, tau/t = 0.8023, leakage 0.00163, profit change +0.00823, ratio 5.05
+
+C. mixed subgame, A rebookable and B shielded (phi = 0): closed forms (as in 01, section D) against the solver
+  tau  lam   m  |  p1A: closed, solver |  p1B: closed, solver |  PiA: closed, solver |  PiB: closed, solver | left out
+  0.6  0.05 1.0 |  1.00079 1.00079  |  1.00158 1.00158  |  0.80386 0.80386  |  0.80495 0.80495  | 0
+  0.6  0.20 1.0 |  1.01151 1.01151  |  1.02301 1.02301  |  0.82392 0.82392  |  0.82933 0.82933  | 0
+  0.8  0.10 1.0 |  1.01420 1.01420  |  1.02841 1.02841  |  0.92749 0.92749  |  0.93079 0.93079  | 0
+  0.8  0.20 2.0 |  1.02772 1.02772  |  1.05543 1.05543  |  1.35466 1.35466  |  1.36059 1.36059  | 0
+  0.4  0.10 1.0 |  0.99160 0.99161  |  0.98321 0.98321  |  0.68571 0.68571  |  0.68976 0.68976  | 0
+  0.4  0.30 0.5 |  1.00501 1.00501  |  1.01001 1.01001  |  0.59537 0.59537  |  0.60769 0.60769  | 1071
+  largest gap: 3.3e-07
+
+D. adoption with a common rebooking fee f (theta = 1): users adopt until t - p2* - f = k
+  lambda* = m*(-f - k + t - tau)/tau
+  profit change at lambda* equals lambda* (tau - k)/2: True
+  its derivative with respect to f: m*(k - tau)/(2*tau)  (negative when k < tau)
+
+E. shielding alone, phi = 0, t = 1, m = 1: Pi(N|R) - Pi(R|R) and Pi(R|N) - Pi(N|N) from the closed forms
+   (lam_max = largest adoption level allowed by Assumptions 1 and 3)
+  tau = 0.30: lam_max = 0.225; shielding alone beats (R,R) never
+  tau = 0.38: lam_max = 0.342; shielding alone beats (R,R) for lambda in [0.316, 0.342]
+  tau = 0.40: lam_max = 0.382; shielding alone beats (R,R) for lambda in [0.323, 0.382]
+  tau = 0.42: lam_max = 0.429; shielding alone beats (R,R) for lambda in [0.341, 0.428]
+  tau = 0.45: lam_max = 0.519; shielding alone beats (R,R) never
+  tau = 0.60: lam_max = 0.667; shielding alone beats (R,R) never
+  tau = 0.40, lambda = 0.05: Pi(N|R) - Pi(R|R) = -0.001567, Pi(R|N) - Pi(N|N) = -0.008126; solver Pi(N|R) = 0.693933 against closed form 0.693933 (left out 0)
+  tau = 0.40, lambda = 0.30: Pi(N|R) - Pi(R|R) = -0.000379, Pi(R|N) - Pi(N|N) = -0.024243; solver Pi(N|R) = 0.687621 against closed form 0.687621 (left out 781)
+  tau = 0.40, lambda = 0.35: Pi(N|R) - Pi(R|R) = +0.000445, Pi(R|N) - Pi(N|N) = -0.023918; solver Pi(N|R) = 0.689945 against closed form 0.689945 (left out 869)

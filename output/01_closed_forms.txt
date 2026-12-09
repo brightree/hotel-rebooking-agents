@@ -1,0 +1,47 @@
+A. Monopoly, linear demand: early Q1 = a1 - p, late Q2 = a2 - p, a1 > a2, cost 0
+  p2* = (a1*lambda + a2)/(2*(lambda + 1))
+  p2* - a2/2 = lambda*(a1 - a2)/(2*(lambda + 1))
+  Pi(lam) - Pi(0) = -lambda*(a1 - a2)**2/(4*lambda + 4)
+  markdown survives (p2* < p1*) iff a2 < a1, check p1*-p2* = (a1 - a2)/(2*(lambda + 1))
+  per-user CS gain = (a1 - a2)*(2*a1*lambda + 3*a1 - a2)/(8*(lambda + 1)**2)
+  late CS change = -lambda*(a1 - a2)*(-a1*lambda + 3*a2*lambda + 2*a2)/(8*(lambda + 1)**2)
+  total welfare change = lambda*(a1 - a2)**2/(8*(lambda + 1))
+
+B. Hotelling duopoly, same-hotel rebooking, both hotels refundable
+  p2A(uA,uB) = tau*(3*m + 4*u_A + 2*u_B)/(3*m)
+  user split x_u = 1/2
+  p2* (MD) = tau*(lambda + m)/m
+  p1* (MD) = t
+  Pi_MD - Pi_0 = lambda*(lambda*tau - m*t + 2*m*tau)/(2*m)
+  dPi_MD/dlam = lambda*tau/m - t/2 + tau
+  lam_bar (p2* = p1*) = m*(t - tau)/tau
+  surplus accounting in MD (totals):
+     users = lambda*(m*t - tau*(lambda + m))/m
+     late travellers = -lambda*tau
+     non-users = 0
+     two hotels = lambda*(lambda*tau - m*t + 2*m*tau)/m
+     sum (should be 0) = 0
+  p_U = t*tau*(m + 1)/(m*t + tau)
+  Pi_U - Pi_0 = -m*(t - tau)**2/(2*m*t + 2*tau)
+  lam_U (p_U = upper kink bound) = m*(t - tau)/(m*t + tau)
+  t - p_U (gain of early travellers) = m*t*(t - tau)/(m*t + tau)
+  p_U - tau (loss of late travellers) = tau*(t - tau)/(m*t + tau)
+
+C. Hotelling duopoly, agent re-shops across hotels (markdown regime)
+  p2* (C) = t*tau*(lambda + m)/(lambda*tau + m*t)
+  Pi_C - Pi_0 = -lambda*m*(t - tau)**2/(2*lambda*tau + 2*m*t)
+  dPi_C/dlam at 0 = -(t - tau)**2/(2*t)
+  t - p2C (>0: markdown always survives) = m*t*(t - tau)/(lambda*tau + m*t)
+
+D. Hotel A lets agents re-book (R); hotel B shields its early bookings (N) and keeps a share 1 - phi
+  users' share at the R hotel, lam -> 0, phi = 0 = (t - tau/2)/t
+  lam = 0:  Pi(N|R) - Pi(R,R) = -phi*t/2
+  lam = 0:  Pi(R|N) - Pi(N,N) = phi*t/2
+  phi = 0:  d/dlam [Pi(N|R) - Pi(R,R)] at 0 = -t/6 + 4*tau/9 - tau**2/(3*t)
+  phi = 0:  d/dlam [Pi(R|N) - Pi(N,N)] at 0 = (-15*t**2 + 34*t*tau - 12*tau**2)/(18*t)
+  second expression is positive iff tau/t > 17/12 - sqrt(109)/12 = 0.5466
+
+E. Linear differentiated Bertrand, Q_i = a - p_i - beta (p_i - p_j), cohorts a1 > a2
+  no-agent prices = (a1/(beta + 2), a2/(beta + 2))
+  locked users: dPi/dlam at 0 (per a1^2) = (beta + 1)*(2*beta*s - beta + 2*s - 2)/(beta + 2)**3
+  elastic users: dPi/dlam at 0 (per a1^2) = (-beta - 1)*(s - 1)**2/(beta + 2)**2

@@ -1,0 +1,36 @@
+ tau    m | lam_U  lam_U'  lam_bar | MD at 0.5/0.9/0.99 of min(lam_bar,1) | U at 0.98 lam_U' / 1.02 lam_U' / lam=1 | lam_q (q_hat >= 2t up to here)
+ 0.3  0.5 | 0.437  0.666    1.167 | ok[856] ok[867] ok[857] | FAIL[708] ok[715] ok[760] | 0.113
+ 0.3  1.0 | 0.538  0.853    2.333 | ok[552] ok[818] ok[855] | FAIL[700] ok[709] ok[737] | 0.225
+ 0.3  2.0 | 0.609  0.946    4.667 | ok[300] ok[528] ok[550] | FAIL[596] ok[611] ok[624] | 0.450
+ 0.4  0.5 | 0.333  0.494    0.750 | ok[416] ok[415] ok[402] | FAIL[529] ok[540] ok[656] | 0.191
+ 0.4  1.0 | 0.429  0.704    1.500 | ok[336] ok[430] ok[432] | FAIL[506] ok[519] ok[611] | 0.382
+ 0.4  2.0 | 0.500  0.860    3.000 | ok ok[303] ok[334] | FAIL[369] ok[390] ok[452] | 0.764
+ 0.5  0.5 | 0.250  0.357    0.500 | ok[120] ok[238] ok[240] | FAIL[300] ok[317] ok[560] | inf
+ 0.5  1.0 | 0.333  0.546    1.000 | ok[120] ok[238] ok[240] | FAIL[250] ok[272] ok[492] | inf
+ 0.5  2.0 | 0.400  0.729    2.000 | ok ok[79] ok[117] | FAIL[73] ok[102] ok[286] | inf
+ 0.6  0.5 | 0.182  0.250    0.333 | ok ok ok | FAIL ok[4] ok[430] | inf
+ 0.6  1.0 | 0.250  0.400    0.667 | ok ok ok | FAIL ok ok[361] | inf
+ 0.6  2.0 | 0.308  0.574    1.333 | ok ok ok | FAIL ok ok[123] | inf
+ 0.7  0.5 | 0.125  0.166    0.214 | ok ok ok | FAIL ok ok[295] | inf
+ 0.7  1.0 | 0.176  0.274    0.429 | ok ok ok | FAIL ok ok[199] | inf
+ 0.7  2.0 | 0.222  0.413    0.857 | ok ok ok | FAIL ok FAIL | inf
+ 0.8  0.5 | 0.077  0.099    0.125 | ok ok ok | FAIL ok ok[150] | inf
+ 0.8  1.0 | 0.111  0.167    0.250 | ok ok ok | FAIL ok ok[27] | inf
+ 0.8  2.0 | 0.143  0.261    0.500 | ok ok ok | FAIL ok FAIL | inf
+ 0.9  0.5 | 0.036  0.045    0.056 | ok ok ok | FAIL ok ok | inf
+ 0.9  1.0 | 0.053  0.077    0.111 | ok ok ok | FAIL ok FAIL | inf
+ 0.9  2.0 | 0.069  0.123    0.222 | ok ok ok | FAIL ok FAIL | inf
+
+Other symmetric equilibria (prices p1 that are mutual best responses):
+  tau=0.6 m=1.0 lam=0.1: eq p1 = [1.0]  (p_U=0.750, lam_U=0.250, lam_bar=0.667)
+  tau=0.6 m=1.0 lam=0.3: eq p1 = [1.0]  (p_U=0.750, lam_U=0.250, lam_bar=0.667)
+  tau=0.6 m=1.0 lam=0.5: eq p1 = [0.75, 1.0]  (p_U=0.750, lam_U=0.250, lam_bar=0.667)
+  tau=0.6 m=1.0 lam=0.8: eq p1 = [0.75]  (p_U=0.750, lam_U=0.250, lam_bar=0.667)
+  tau=0.8 m=1.0 lam=0.1: eq p1 = [1.0]  (p_U=0.889, lam_U=0.111, lam_bar=0.250)
+  tau=0.8 m=1.0 lam=0.3: eq p1 = [0.889, 1.04]  (p_U=0.889, lam_U=0.111, lam_bar=0.250)
+  tau=0.8 m=1.0 lam=0.5: eq p1 = [0.889, 1.2]  (p_U=0.889, lam_U=0.111, lam_bar=0.250)
+  tau=0.8 m=1.0 lam=0.8: eq p1 = [0.889]  (p_U=0.889, lam_U=0.111, lam_bar=0.250)
+  tau=0.4 m=1.0 lam=0.1: eq p1 = [1.0]  (p_U=0.571, lam_U=0.429, lam_bar=1.500)
+  tau=0.4 m=1.0 lam=0.3: eq p1 = [1.0]  (p_U=0.571, lam_U=0.429, lam_bar=1.500)
+  tau=0.4 m=1.0 lam=0.5: eq p1 = [1.0]  (p_U=0.571, lam_U=0.429, lam_bar=1.500)
+  tau=0.4 m=1.0 lam=0.8: eq p1 = [0.571, 0.572, 1.0]  (p_U=0.571, lam_U=0.429, lam_bar=1.500)
