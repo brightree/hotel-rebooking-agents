@@ -112,6 +112,27 @@ def fig_incidence(t=1.0, tau=0.6, m=1.0, th=0.5):
     save(fig, "fig_incidence.pdf")
 
 
+def p1_star(th, tau, lam, m, t):
+    """Early price (8)."""
+    return t * (1 + lam * th * (1 - th) * (3 * t - 2 * tau)
+                / (3 * t * (1 - lam) + 3 * t * lam * (1 - th) ** 2 + 2 * th * tau * lam * (1 - lam) / m))
+
+
+def dpi_star(th, tau, lam, m, t):
+    """Profit change (10)."""
+    p2 = tau * (1 + lam / m)
+    return th * tau * lam / 2 - th * lam * (t - p2) / 2 + (1 - lam * th) * (p1_star(th, tau, lam, m, t) - t) / 2
+
+
+def dpi_root(th, lam, m, t):
+    """tau/t at which (10) changes sign, by bisection below lam_bar (Assumption 1)."""
+    lo, hi = 1e-6, m / (m + lam) - 1e-9
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if dpi_star(th, mid * t, lam, m, t) > 0 else (mid, hi)
+    return (lo + hi) / 2
+
+
 def fig_profit(t=1.0, tau=0.6, m=1.0):
     fig, ax = plt.subplots(1, 2, figsize=(6.5, 2.95))
     a = ax[0]
@@ -120,16 +141,24 @@ def fig_profit(t=1.0, tau=0.6, m=1.0):
     cut = 3 * th / (4 + 2 * th)
     a.fill_between(th, cut, 1.0, color=BLUE, alpha=0.10, lw=0)
     a.fill_between(th, 0.0, cut, color=ORANGE, alpha=0.10, lw=0)
-    a.plot(th, cut, color=INK, lw=1.6)
-    a.text(0.30, 0.70, "hotels gain", color=INK, fontsize=9.5, ha="center")
+    a.plot(th, cut, color=INK, lw=1.6, label=r"$\lambda\to0$")
+    a.text(0.62, 0.75, "hotels gain", color=INK, fontsize=9.5, ha="center")
     a.text(0.72, 0.13, "hotels lose", color=INK, fontsize=9.5, ha="center")
     a.annotate(r"$\tau/t = 3\theta/(4+2\theta)$", (0.55, 3 * 0.55 / 5.1), (0.17, 0.42), fontsize=9,
                arrowprops=dict(arrowstyle="-", color=INK2, lw=0.7))
+    # exact boundary Delta Pi = 0 from (10) at higher adoption, where Assumption 3 can hold (q_hat >= p1* + t)
+    for lam_k, ls in [(0.1, "--"), (0.3, ":")]:
+        th_k = np.linspace(0.02, 1.0, 197)
+        r_k = np.array([dpi_root(x, lam_k, m, t) for x in th_k])
+        p1_k = np.array([p1_star(x, r * t, lam_k, m, t) for x, r in zip(th_k, r_k)])
+        ok = (m + lam_k) ** 2 * r_k * t / (m * lam_k) >= p1_k + t
+        a.plot(th_k[ok], r_k[ok], color=INK, lw=1.1, ls=ls, label=rf"$\lambda={lam_k:g}$")
+    a.legend(loc="upper left", fontsize=8, handlelength=2.2)
     a.set_xlim(0, 1)
     a.set_ylim(0, 1)
     a.set_xlabel(r"Probability of weak late demand, $\theta$")
     a.set_ylabel(r"Late relative to early differentiation, $\tau/t$")
-    a.set_title("(a) Sign of the profit effect at low adoption", loc="left", fontsize=10)
+    a.set_title("(a) Sign of the profit effect", loc="left", fontsize=10)
     b = ax[1]
     style(b)
     lam_bar = m * (t - tau) / tau
