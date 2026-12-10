@@ -2,7 +2,7 @@
 check the markdown candidate p1 = t, p2 = (m+lam) t tau / (m t + lam tau) against period-1 deviations.
 Deviation prices with no pure-strategy continuation (low early prices) are left out and counted.
 
-Run:  python3 04_cross_hotel_check.py
+Run:  python3 check_switching_agent.py
 """
 import numpy as np
 from model import Par, solve, closed_forms, ERR_TOL

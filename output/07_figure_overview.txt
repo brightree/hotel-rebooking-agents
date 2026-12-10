@@ -1,2 +1,0 @@
-lam_bar=0.667  uniform equilibrium exists from lam=0.400  p_U=0.750
-saved figures/fig_overview.png

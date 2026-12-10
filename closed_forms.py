@@ -7,7 +7,7 @@ D  Policy game: one hotel shields its early bookings from later price cuts (non-
    fenced late price), the other does not
 E  Linear differentiated Bertrand (elastic demand) robustness
 
-Run:  python3 01_closed_forms.py
+Run:  python3 closed_forms.py
 """
 import sympy as sp
 

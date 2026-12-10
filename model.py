@@ -223,7 +223,7 @@ def check_symmetric(p_star, par, hi=None, n=1201):
 
 def lam_U_prime(par):
     """Adoption share from which the uniform-price equilibrium survives the upward deviation:
-    positive root of the cubic derived in 09_uniform_threshold.py (needs tau < t)."""
+    positive root of the cubic derived in uniform_threshold.py (needs tau < t)."""
     m, t, tau = par.m, par.t, par.tau
     c1 = 4 * m**3 * t * (t - tau) ** 2 * (m * t + tau)
     roots = np.roots([tau**2 * (m * t + m * tau + 2 * tau) ** 2,

@@ -4,9 +4,9 @@ In the U candidate both hotels charge p_U in both periods.  The binding deviatio
 raises its early price to q (aimed at non-users only) and lets its late price fall below q, while B
 stays at p_U.  The U equilibrium survives this deviation iff lam >= lam_U', where lam_U' is the
 positive root of a cubic in lam.  Below lam_U' the markdown equilibrium is the only symmetric
-pure-strategy equilibrium found by the numerical search (11_uniqueness_check.py).
+pure-strategy equilibrium found by the numerical search (check_uniqueness.py).
 
-Run:  python3 09_uniform_threshold.py
+Run:  python3 uniform_threshold.py
 """
 import sympy as sp
 

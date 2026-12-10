@@ -1,16 +1,16 @@
 """Setting B: is the markdown equilibrium the only symmetric pure-strategy equilibrium below lam_U'?
 
 For each (tau, m) and lam = 0.5, 0.95 of lam_U', list every symmetric early price in [0.3, 1.4] that is
-a mutual best response (search of 03_equilibrium_map.other_symmetric).  Expected: [1.0] only (p1 = t).
+a mutual best response (search of equilibrium_map.other_symmetric).  Expected: [1.0] only (p1 = t).
 The last column is the number of deviation prices left out at each equilibrium found because the
 period-2 game has no pure-strategy equilibrium there.
 
-Run:  python3 11_uniqueness_check.py
+Run:  python3 check_uniqueness.py
 """
 import importlib
 from model import Par, check_symmetric, lam_U_prime
 
-other_symmetric = importlib.import_module("03_equilibrium_map").other_symmetric
+other_symmetric = importlib.import_module("equilibrium_map").other_symmetric
 
 if __name__ == "__main__":
     print(" tau   m   lam (share of lam_U') | symmetric equilibria found (early price) | deviations left out")

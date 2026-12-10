@@ -1,4 +1,4 @@
-"""Base model with demand uncertainty: numerical check of the closed forms in 06_uncertainty_and_adoption.py.
+"""Base model with demand uncertainty: numerical check of the closed forms in closed_forms_uncertainty.py.
 
 With probability theta late demand is weak (late transport cost tau < t: late prices fall and agents
 re-book).  With probability 1 - theta it is strong (late transport cost tau_H): the late price ends at
@@ -17,7 +17,7 @@ For each parameter point the script checks
     v lies in [p1* + t, q_hat], and a price above v is never paid, so no higher deviation matters.
     Deviation prices with no pure-strategy continuation are left out and counted.
 
-Run:  python3 10_uncertainty_check.py
+Run:  python3 check_uncertainty.py
 """
 import numpy as np
 from model import Par, solve, closed_forms, ERR_TOL

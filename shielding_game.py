@@ -4,7 +4,7 @@ same-hotel rebooking agent.  A non-refundable booking loses a share phi of reven
 
 For each (lam, phi) we compute the four subgame profits and the Nash equilibria of the 2x2 game.
 
-Run:  python3 05_refund_game.py [tau] [m]
+Run:  python3 shielding_game.py [tau] [m]
 """
 import sys
 import numpy as np

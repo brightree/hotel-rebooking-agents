@@ -96,7 +96,7 @@ for th_ in (1.0, 0.75, 0.5):
           f"ratio {dpi / leak:.2f}")
 
 # ----------------------------------------------------------------- C
-print("\nC. mixed subgame, A rebookable and B shielded (phi = 0): closed forms (as in 01, section D) against the solver")
+print("\nC. mixed subgame, A rebookable and B shielded (phi = 0): closed forms (as in closed_forms.py, section D) against the solver")
 t, tau, m, lam, xu, p1A, p1B = sp.symbols("t tau m lambda x_u p_1A p_1B", positive=True)
 half, kap = sp.Rational(1, 2), tau / m
 p2A = tau + sp.Rational(4, 3) * kap * lam * xu

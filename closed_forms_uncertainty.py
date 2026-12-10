@@ -8,7 +8,7 @@
 (2) Endogenous adoption.  Using the agent costs k (fee / set-up hassle); adoption lam* is where the
     per-user gain equals k.
 
-Run:  python3 06_uncertainty_and_adoption.py
+Run:  python3 closed_forms_uncertainty.py
 """
 import sympy as sp
 

@@ -15,7 +15,7 @@ This script checks, for q in [0, q_hat):
   * the continuation always converges to a pure-strategy equilibrium (so q_hat is where trouble starts);
   * no deviation is profitable.
 
-Run:  python3 08_deviation_range.py
+Run:  python3 check_deviations.py
 """
 import numpy as np
 from model import Par, solve, closed_forms

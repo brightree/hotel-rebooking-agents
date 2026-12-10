@@ -1,7 +1,7 @@
 """Setting B (same-hotel rebooking, both refundable): do the closed-form candidates survive
 every unilateral period-1 deviation?  Also searches for ANY symmetric pure equilibrium.
 
-Run:  python3 02_same_hotel_check.py
+Run:  python3 check_same_hotel.py
 """
 import sys
 import numpy as np

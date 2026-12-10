@@ -4,8 +4,8 @@ fig_reaction.pdf : period-2 reaction functions in the weak-demand state, with an
 fig_incidence.pdf: (a) equilibrium prices and (b) expected gain or loss per traveller, by group.
 fig_profit.pdf   : (a) where hotels gain from the agent; (b) profit change by agent design.
 
-All curves are the closed forms verified in 01-11.  Output goes to ./figures (override with FIG_DIR).
-Run:  python3 12_paper_figures.py
+All curves are the closed forms verified by the check scripts.  Output goes to ./figures (override with FIG_DIR).
+Run:  python3 make_figures.py
 """
 import os
 import numpy as np
@@ -162,7 +162,7 @@ def fig_profit(t=1.0, tau=0.6, m=1.0):
     b = ax[1]
     style(b)
     lam_bar = m * (t - tau) / tau
-    lam = np.linspace(0.0, 0.4, 161)    # up to lambda_U = 0.40, where a second equilibrium appears (script 09)
+    lam = np.linspace(0.0, 0.4, 161)    # up to lambda_U = 0.40, where a second equilibrium appears (uniform_threshold.py)
     assert lam[-1] < lam_bar
     same1 = lam / 2 * (tau * (2 + lam / m) - t)
     p1h = np.array([closed_forms(Par(lam=x, m=m, t=t, tau=tau, theta=0.5))["p1_MD"] for x in lam])

@@ -3,13 +3,13 @@
 For each (tau, m) with t = 1:
   * does the markdown (MD) equilibrium survive deviations all the way up to lam_bar?
   * does the uniform-price (U) equilibrium survive just below / just above lam_U' (the analytic
-    threshold from 09_uniform_threshold.py), and at lam = 1?
+    threshold from uniform_threshold.py), and at lam = 1?
   * are there other symmetric pure equilibria?  (fixed points of the period-1 best response)
 
 A number in brackets after ok/FAIL is how many deviation prices were left out because the period-2
 game has no pure-strategy equilibrium there.
 
-Run:  python3 03_equilibrium_map.py
+Run:  python3 equilibrium_map.py
 """
 import numpy as np
 from model import Par, check_symmetric, best_response1, closed_forms, lam_U_prime
