@@ -5,8 +5,9 @@ A. Section 5, illustration (t = 1, tau = 0.6, m = 1, theta = 0.5, lambda = 0.2) 
 B. Section 5, illustration with the magnitudes reported by Kmiecik & Antonio (2026):
    rebooked share of all reservations 0.94 %, relative markdown 17.1 %.
 C. Section 6.2, mixed subgame (A rebookable, B shielded): closed forms against the solver.
-D. Section 6.3, adoption with a common rebooking fee.
+D. Section 6.2 ("Adoption"), adoption with a common rebooking fee.
 E. Section 6.2, where shielding alone pays although phi = 0 (adoption near the top of the admissible range).
+F. Section 5, the calibration of B with a cost per occupied room equal to a share k of the early rate.
 """
 import numpy as np
 import sympy as sp
@@ -172,3 +173,23 @@ for lam_ in (0.05, 0.30, 0.35):
     sv = solve(np.array([a]), np.array([b]), par)
     print(f"  tau = 0.40, lambda = {lam_:.2f}: Pi(N|R) - Pi(R|R) = {d1:+.6f}, Pi(R|N) - Pi(N|N) = {d2:+.6f}; "
           f"solver Pi(N|R) = {float(sv['piB'][0]):.6f} against closed form {c[3]:.6f} (left out {badA + badB})")
+
+# ----------------------------------------------------------------- F
+print("\nF. calibration of B with a cost c per occupied room, c = k x (observed early rate), m = 1")
+print("   (prices rise by c and Delta Pi is unchanged; the reported 17.1% markdown is a share of the price p1* + c,")
+print("    so the markdown in margins is deeper and tau/t lower; k = 0 reproduces B)")
+m_ = 1.0                                               # section C reuses m_; reset it
+for k_ in (0.0, 0.1, 0.2, 0.3):
+    for th_ in (0.5, 0.75, 1.0):
+        lam_ = share * (1 + m_) / (th_ * (1 - share))
+
+        def rel_md_cost(tau_):
+            cf = closed_forms(Par(lam=lam_, tau=tau_, m=m_, theta=th_))
+            p1 = cf["p1_MD"]                                   # margin; observed price p1 + c = p1 / (1 - k)
+            return (p1 - cf["p2_MD"]) * (1 - k_) / p1 - md
+
+        tau_ = bisect(rel_md_cost, 0.3, 0.99)
+        cf = closed_forms(Par(lam=lam_, tau=tau_, m=m_, theta=th_))
+        leak = th_ * lam_ / 2 * (cf["p1_MD"] - cf["p2_MD"])
+        dpi = cf["pi_MD"] - cf["pi0"]
+        print(f"  k = {k_:.1f}, theta = {th_:.2f}: tau/t = {tau_:.4f}, leakage {leak:.5f}, profit change {dpi:+.5f}, ratio {dpi / leak:.2f}")

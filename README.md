@@ -37,7 +37,7 @@ Figures are written to [`figures/`](figures/) (override with the environment var
 | `03_equilibrium_map.py` | Over $(\tau, m)$: where each equilibrium survives, and any other symmetric equilibria. | App B, "Other equilibria" |
 | `04_cross_hotel_check.py` | Switching agent: closed forms against the solver, and early-price deviations. | Prop 4; App B, "Extensions" |
 | `05_refund_game.py` | Shielding game: the four subgame profits and the Nash equilibria of the $2\times2$ policy game over $(\lambda, \phi)$. | Prop 5; Sec 6.2; App B |
-| `06_uncertainty_and_adoption.py` | Symbolic closed forms with demand uncertainty ($\theta<1$) and with adoption costs. | Props 1–3; Sec 6.3 |
+| `06_uncertainty_and_adoption.py` | Symbolic closed forms with demand uncertainty ($\theta<1$) and with adoption costs. | Props 1–3; Sec 6.2 |
 | `07_figure_overview.py` | Overview figure from an earlier draft (`figures/fig_overview.png`); not used in the paper. | — |
 | `08_deviation_range.py` | Base model, $\theta=1$: 84 cases, deviations at 3,001 early prices below $\hat q$. | Assumption 3; App B, "Base model, $\theta=1$" |
 | `09_uniform_threshold.py` | Symbolic threshold $\lambda_U$ at which the second (uniform-price) equilibrium appears. | App B, "Other equilibria" |
@@ -45,7 +45,7 @@ Figures are written to [`figures/`](figures/) (override with the environment var
 | `11_uniqueness_check.py` | Search for other symmetric equilibria below $\lambda_U$ (24 cases). | Sec 4.3; App B |
 | `12_paper_figures.py` | Figures 2–4 (`fig_reaction.pdf`, `fig_incidence.pdf`, `fig_profit.pdf`), including the exact sign boundary of $\Delta\Pi$ at $\lambda=0.1, 0.3$ in Figure 4a. | Figs 2–4 |
 | `13_cancellation_fee.py` | Rebooking fee: closed forms and solver checks, including fees at or above the markdown. | Prop 6; App B |
-| `14_paper_numbers.py` | Numbers quoted in the text that no other script prints (Section 5 illustrations and calibration, Sections 6.2–6.3). | Secs 5, 6.2, 6.3 |
+| `14_paper_numbers.py` | Numbers quoted in the text that no other script prints (Section 5 illustrations and calibration, including the cost-per-room caveat; Section 6.2). | Secs 5, 6.2 |
 | `15_valuation_weak_state.py` | Weak demand as a lower late valuation instead of a lower mismatch cost: closed forms against a grid search. | Sec 6.1 |
 
 ## Notation in the code

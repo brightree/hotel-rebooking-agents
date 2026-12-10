@@ -42,3 +42,19 @@ E. shielding alone, phi = 0, t = 1, m = 1: Pi(N|R) - Pi(R|R) and Pi(R|N) - Pi(N|
   tau = 0.40, lambda = 0.05: Pi(N|R) - Pi(R|R) = -0.001567, Pi(R|N) - Pi(N|N) = -0.008126; solver Pi(N|R) = 0.693933 against closed form 0.693933 (left out 0)
   tau = 0.40, lambda = 0.30: Pi(N|R) - Pi(R|R) = -0.000379, Pi(R|N) - Pi(N|N) = -0.024243; solver Pi(N|R) = 0.687621 against closed form 0.687621 (left out 781)
   tau = 0.40, lambda = 0.35: Pi(N|R) - Pi(R|R) = +0.000445, Pi(R|N) - Pi(N|N) = -0.023918; solver Pi(N|R) = 0.689945 against closed form 0.689945 (left out 869)
+
+F. calibration of B with a cost c per occupied room, c = k x (observed early rate), m = 1
+   (prices rise by c and Delta Pi is unchanged; the reported 17.1% markdown is a share of the price p1* + c,
+    so the markdown in margins is deeper and tau/t lower; k = 0 reproduces B)
+  k = 0.0, theta = 0.50: tau/t = 0.8023, leakage 0.00163, profit change +0.00823, ratio 5.05
+  k = 0.0, theta = 0.75: tau/t = 0.8103, leakage 0.00163, profit change +0.00717, ratio 4.41
+  k = 0.0, theta = 1.00: tau/t = 0.8136, leakage 0.00162, profit change +0.00610, ratio 3.76
+  k = 0.1, theta = 0.50: tau/t = 0.7840, leakage 0.00181, profit change +0.00794, ratio 4.38
+  k = 0.1, theta = 0.75: tau/t = 0.7918, leakage 0.00181, profit change +0.00684, ratio 3.79
+  k = 0.1, theta = 1.00: tau/t = 0.7949, leakage 0.00180, profit change +0.00574, ratio 3.18
+  k = 0.2, theta = 0.50: tau/t = 0.7611, leakage 0.00204, profit change +0.00757, ratio 3.71
+  k = 0.2, theta = 0.75: tau/t = 0.7686, leakage 0.00203, profit change +0.00643, ratio 3.16
+  k = 0.2, theta = 1.00: tau/t = 0.7716, leakage 0.00203, profit change +0.00529, ratio 2.61
+  k = 0.3, theta = 0.50: tau/t = 0.7317, leakage 0.00233, profit change +0.00709, ratio 3.04
+  k = 0.3, theta = 0.75: tau/t = 0.7389, leakage 0.00232, profit change +0.00591, ratio 2.54
+  k = 0.3, theta = 1.00: tau/t = 0.7416, leakage 0.00232, profit change +0.00472, ratio 2.04
